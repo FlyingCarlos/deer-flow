@@ -3,7 +3,6 @@
 
 import dataclasses
 import os
-from datetime import datetime
 
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
 from langgraph.prebuilt.chat_agent_executor import AgentState
@@ -63,7 +62,6 @@ def apply_prompt_template(
     """
     # Convert state to dict for template rendering
     state_vars = {
-        "CURRENT_TIME": datetime.now().strftime("%a %b %d %Y %H:%M:%S %z"),
         **state,
     }
 
